@@ -1,0 +1,136 @@
+
+/* =====================================
+   OVERLAY SIPDD OPERATOR
+===================================== */
+
+.sipdd-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 40, 52, 0.72);
+    animation: overlayFade .25s ease;
+}
+
+.sipdd-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 27px 28px 24px;
+    background: #ffffff;
+    border-radius: 17px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .15);
+    animation: modalShow .3s ease;
+}
+
+.sipdd-modal-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.sipdd-modal-icon.success {
+    color: #087f69;
+    background: #dff5ed;
+}
+
+.sipdd-modal-icon.approved {
+    color: #5945e8;
+    background: #eceaff;
+}
+
+.sipdd-modal h3 {
+    margin-bottom: 9px;
+    color: #20243a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sipdd-modal p {
+    margin-bottom: 19px;
+    color: #8992a5;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.sipdd-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+}
+
+.sipdd-modal-actions a,
+.sipdd-modal-actions button {
+    min-width: 115px;
+    min-height: 36px;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.sipdd-btn-primary {
+    border: 1px solid #5945e8;
+    background: #5945e8;
+    color: #ffffff;
+}
+
+.sipdd-btn-primary:hover {
+    background: #4032c8;
+}
+
+.sipdd-btn-secondary {
+    border: 1px solid #e5e7ef;
+    background: #ffffff;
+    color: #687187;
+}
+
+.sipdd-btn-secondary:hover {
+    background: #f5f6fa;
+}
+
+@keyframes overlayFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalShow {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .sipdd-modal {
+        padding: 24px 18px;
+    }
+
+    .sipdd-modal-actions {
+        flex-direction: column;
+    }
+
+    .sipdd-modal-actions a,
+    .sipdd-modal-actions button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,156 @@
+
+    /* =========================================
+    SIPDD - TYPOGRAPHY OPERATOR DESA
+    Menyeragamkan font seluruh halaman operator
+    ========================================= */
+
+    :root {
+        --operator-font: 'Poppins', sans-serif;
+    }
+
+    html,
+    body,
+    body * {
+        font-family: var(--operator-font) !important;
+    }
+
+    /* Ukuran dasar */
+    body {
+        font-size: 14px !important;
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    /* Judul halaman */
+    h1,
+    .page-title,
+    .heading-title {
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        line-height: 1.35;
+    }
+
+    /* Judul bagian dan kartu */
+    h2,
+    h3,
+    h4,
+    .card-title,
+    .section-title {
+        font-weight: 600 !important;
+    }
+
+    h2 {
+        font-size: 18px !important;
+    }
+
+    h3 {
+        font-size: 16px !important;
+    }
+
+    h4 {
+        font-size: 14px !important;
+    }
+
+    /* Paragraf dan isi informasi */
+    p,
+    .detail-value,
+    .description,
+    .content-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* Label formulir */
+    label,
+    .form-label {
+        font-size: 13px !important;
+        font-weight: 500 !important;
+    }
+
+    /* Input dan textarea */
+    input,
+    select,
+    textarea {
+        font-family: var(--operator-font) !important;
+        font-size: 13px !important;
+    }
+
+    /* Tombol */
+    button,
+    .btn,
+    a.btn,
+    input[type="submit"] {
+        font-family: var(--operator-font) !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    /* Menu sidebar */
+    .sidebar a,
+    .menu a,
+    nav a {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+    }
+
+    /* Tabel */
+    table {
+        font-size: 13px !important;
+    }
+
+    th {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+    }
+
+    td {
+        font-size: 13px !important;
+        font-weight: 400;
+    }
+
+    /* Badge status */
+    .badge,
+    .status,
+    .status-badge {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+    }
+
+    /* Nama pengguna dan informasi profil */
+    .profile strong,
+    .user-name,
+    .avatar-name {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+
+    /* Keterangan kecil */
+    small,
+    .muted,
+    .text-muted,
+    .helper-text {
+        font-size: 12px;
+    }
+
+    /* Navigasi dan teks penting */
+    strong,
+    b {
+        font-weight: 600;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+        h1,
+        .page-title,
+        .heading-title {
+            font-size: 21px !important;
+        }
+
+        h2 {
+            font-size: 17px !important;
+        }
+
+        body {
+            font-size: 13px !important;
+        }
+    }

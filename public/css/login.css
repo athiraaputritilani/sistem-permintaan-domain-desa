@@ -1,0 +1,690 @@
+
+/* =========================================
+   1. VARIABEL WARNA
+========================================= */
+
+:root {
+    --primary: #4F46E5;
+    --primary-dark: #3F37C9;
+    --brand-start: #332B9E;
+    --brand-end: #7D3BED;
+    --ink: #0F172A;
+    --slate: #64748B;
+    --border: #E2E8F0;
+    --bg: #F6F7FA;
+    --danger: #EF4444;
+    --success: #059669;
+}
+
+
+/* =========================================
+   2. PENGATURAN DASAR
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+.login {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   3. PANEL KIRI
+========================================= */
+
+.brand {
+    position: relative;
+    overflow: hidden;
+    width: 46%;
+    min-height: 100vh;
+    padding: 72px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        var(--brand-start) 0%,
+        var(--brand-end) 100%
+    );
+}
+
+/* Lingkaran dekorasi */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.circle-1 {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    right: -150px;
+    opacity: .07;
+}
+
+.circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -110px;
+    left: -90px;
+    opacity: .09;
+}
+
+/* Logo SIPDD */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.logo-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 20px;
+
+    display: grid;
+    place-items: center;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* Judul dan deskripsi */
+
+.brand h1 {
+    position: relative;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.brand p {
+    position: relative;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #C7D2FF;
+}
+
+/* Fitur */
+
+.pills {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pills span {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, .16);
+}
+
+
+/* =========================================
+   4. PANEL KANAN
+========================================= */
+
+.form-side {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 32px;
+}
+
+/* Kartu login */
+
+.card {
+    width: 100%;
+    max-width: 490px;
+    background: #fff;
+    padding: 40px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .07);
+}
+
+.card h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 6px 0 22px;
+    font-size: 13px;
+    color: var(--slate);
+}
+
+
+/* =========================================
+   5. PESAN ERROR DAN INFORMASI
+========================================= */
+
+.alert {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--danger);
+    background: rgba(239, 68, 68, .1);
+    border: 1px solid rgba(239, 68, 68, .25);
+}
+
+.alert-success {
+    color: #047857;
+    background: rgba(16, 185, 129, .1);
+    border-color: rgba(16, 185, 129, .3);
+}
+
+.alert-info {
+    color: #3730A3;
+    background: rgba(79, 70, 229, .08);
+    border-color: rgba(79, 70, 229, .25);
+}
+
+
+/* =========================================
+   6. FORM INPUT
+========================================= */
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--slate);
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px;
+
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.field input::placeholder {
+    color: #9CA3AF;
+}
+
+.field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, .12);
+}
+
+.field input.is-invalid {
+    border-color: var(--danger);
+}
+
+.error {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--danger);
+}
+
+.hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--slate);
+}
+
+
+/* =========================================
+   7. PASSWORD
+========================================= */
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 104px;
+}
+
+.toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   8. INGAT SAYA DAN LUPA PASSWORD
+========================================= */
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--slate);
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: var(--primary);
+}
+
+.link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   9. TOMBOL MASUK
+========================================= */
+
+.btn {
+    width: 100%;
+    padding: 12px;
+
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+
+    background: var(--primary);
+
+    box-shadow: 0 6px 14px -4px rgba(79, 70, 229, .45);
+
+    transition: background .15s, transform .1s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+a.btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   10. LINK REGISTRASI
+========================================= */
+
+.register {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--slate);
+}
+
+
+/* =========================================
+   11. LINK KEMBALI KE HALAMAN UTAMA
+========================================= */
+/* Kembali ke halaman utama */
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+
+    font-family: 'Poppins', sans-serif;
+    color: #778198;
+    font-size: 11px;
+    font-weight: 400;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-home:hover {
+    color: #5145e8;
+}
+
+
+/* =========================================
+   12. HALAMAN SUKSES
+========================================= */
+
+.success-box {
+    text-align: center;
+}
+
+.success-box .check {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    color: var(--success);
+    background: rgba(16, 185, 129, .14);
+}
+
+.success-box .subtitle {
+    margin: 8px 0 24px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   13. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .login {
+        flex-direction: column;
+    }
+
+    .brand {
+        width: 100%;
+        min-height: auto;
+        padding: 40px 28px;
+        gap: 16px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .form-side {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .card {
+        padding: 28px;
+    }
+}
+
+
+/* =========================================
+   14. RESPONSIVE HP
+========================================= */
+
+@media (max-width: 600px) {
+
+    .brand {
+        padding: 35px 24px;
+    }
+
+    .brand h1 {
+        font-size: 26px;
+    }
+
+    .brand p {
+        font-size: 14px;
+    }
+
+    .form-side {
+        padding: 25px 16px;
+    }
+
+    .card {
+        padding: 27px 22px;
+        border-radius: 16px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .row {
+        font-size: 12px;
+    }
+
+    .back-home {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   15. RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card {
+        padding: 23px 18px;
+    }
+
+}
+
+
+/* =========================================
+   SAMAKAN DESAIN LOGIN ADMIN DENGAN OPERATOR
+========================================= */
+
+/* Font keseluruhan */
+body,
+button,
+input {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Panel kiri */
+.brand {
+    padding: 55px 5%;
+    gap: 22px;
+}
+
+.brand h1 {
+    font-size: clamp(25px, 3vw, 42px);
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.brand p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.brand-logo {
+    gap: 10px;
+}
+
+.logo-mark {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.logo-text {
+    font-size: 13px;
+}
+
+/* Fitur panel kiri */
+.pills {
+    gap: 7px;
+    margin-top: 22px;
+}
+
+.pills span {
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+/* Panel kanan */
+.form-side {
+    padding: 35px 6%;
+}
+
+.card {
+    max-width: 460px;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.card h2 {
+    font-size: 25px;
+}
+
+.subtitle {
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+/* Form */
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.field input {
+    padding: 12px 14px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.password-wrap input {
+    padding-right: 104px;
+}
+
+.toggle {
+    font-size: 11px;
+}
+
+.row {
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.link {
+    font-size: 11px;
+}
+
+/* Tombol masuk */
+.btn {
+    padding: 12px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+/* Registrasi */
+.register {
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* Kembali ke halaman utama */
+.card .back-home {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 400;
+    color: #778198;
+    margin-top: 20px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.card .back-home:hover {
+    color: #5145e8;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .brand {
+        padding: 40px 28px;
+        gap: 16px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 28px;
+    }
+}
