@@ -36,11 +36,17 @@
     }
 
     .surat-card {
+        /* Surat berada setelah kartu Keputusan dan memakai lebar penuh grid. */
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+
         background: #fff;
         border: 1px solid #e1e7f0;
         border-radius: 18px;
         padding: 26px;
-        margin-top: 24px;
+        margin-top: 0;
         box-shadow: 0 8px 25px rgba(30, 41, 59, .045);
     }
 
@@ -363,6 +369,7 @@
 
     @media (max-width: 650px) {
         .surat-card {
+            grid-column: 1 / -1;
             padding: 18px;
         }
 
@@ -390,6 +397,124 @@
             text-align: center;
         }
     }
+
+    /* =====================================
+       MODAL PREVIEW BERKAS PERSYARATAN
+    ===================================== */
+
+    .dokumen-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(12, 30, 48, .72);
+        backdrop-filter: blur(4px);
+    }
+
+    .dokumen-modal[hidden] {
+        display: none !important;
+    }
+
+    .dokumen-modal-content {
+        width: 100%;
+        max-width: 1050px;
+        height: 88vh;
+        max-height: 850px;
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+        animation: dokumenMasuk .2s ease;
+    }
+
+    .dokumen-modal-header {
+        min-height: 60px;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        border-bottom: 1px solid #e5eaf0;
+        background: #fff;
+    }
+
+    .dokumen-modal-title {
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: #19344d;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .dokumen-modal-close {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border: none;
+        border-radius: 9px;
+        background: #edf3f8;
+        color: #245c91;
+        font-size: 23px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: .2s;
+    }
+
+    .dokumen-modal-close:hover {
+        background: #245c91;
+        color: #fff;
+    }
+
+    .dokumen-modal-body {
+        flex: 1;
+        min-height: 0;
+        background: #e9eef4;
+    }
+
+    .dokumen-modal-frame {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border: none;
+        background: #fff;
+    }
+
+    @keyframes dokumenMasuk {
+        from {
+            opacity: 0;
+            transform: translateY(12px) scale(.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (max-width: 650px) {
+        .dokumen-modal {
+            padding: 8px;
+        }
+
+        .dokumen-modal-content {
+            height: 94vh;
+            border-radius: 12px;
+        }
+
+        .dokumen-modal-header {
+            padding: 10px 13px;
+        }
+    }
+
 </style>
 
 
@@ -482,48 +607,50 @@
     </div>
 
 
-    {{-- BERKAS PERSYARATAN --}}
-    <div class="card">
+    
+{{-- BERKAS PERSYARATAN --}}
+<div class="card">
 
-        <div class="card-head">
-            <h2>Berkas Persyaratan</h2>
-        </div>
+    <div class="card-head">
+        <h2>Berkas Persyaratan</h2>
+    </div>
 
-        <ul class="files">
+    <ul class="files">
 
-            @forelse ($p->dokumen as $d)
+        @forelse ($p->dokumen as $d)
 
-                <li>
-                    <span class="file-dot"></span>
+            <li>
+                <span class="file-dot"></span>
 
-                    <span class="file-name">
-                        {{ $d->nama_file_asli }}
-                    </span>
+                <span class="file-name">
+                    {{ $d->nama_file_asli }}
+                </span>
 
-                    <a href="{{ route('admin.permohonan.dokumen.lihat', [
+                <button
+                    type="button"
+                    class="btn-soft btn-preview-dokumen"
+                    data-url="{{ route('admin.permohonan.dokumen.lihat', [
                         'id' => $p->id,
                         'dokumenId' => $d->id
                     ]) }}"
-                       class="btn-soft"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Lihat
-                    </a>
-                </li>
+                    data-name="{{ $d->nama_file_asli }}"
+                >
+                    Lihat
+                </button>
+            </li>
 
-            @empty
+        @empty
 
-                <li class="muted">
-                    Belum ada berkas yang diunggah.
-                </li>
+            <li class="muted">
+                Belum ada berkas yang diunggah.
+            </li>
 
-            @endforelse
+        @endforelse
 
-        </ul>
-
-    </div>
+    </ul>
 
 </div>
+
 
 
 {{-- KEPUTUSAN ADMIN --}}
@@ -1055,5 +1182,117 @@
     </div>
 
 @endif
+
+
+{{-- =====================================
+     MODAL PREVIEW BERKAS PERSYARATAN
+===================================== --}}
+
+<div
+    class="dokumen-modal"
+    id="modalDokumen"
+    hidden
+    aria-hidden="true"
+>
+    <div
+        class="dokumen-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judulDokumen"
+    >
+        <div class="dokumen-modal-header">
+            <div class="dokumen-modal-title" id="judulDokumen">
+                Preview Dokumen
+            </div>
+
+            <button
+                type="button"
+                class="dokumen-modal-close"
+                id="tutupDokumen"
+                aria-label="Tutup preview dokumen"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="dokumen-modal-body">
+            <iframe
+                id="frameDokumen"
+                class="dokumen-modal-frame"
+                src="about:blank"
+                title="Preview Berkas Persyaratan"
+            ></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    // Delegasi event supaya tombol tetap berfungsi meskipun script
+    // dijalankan setelah DOMContentLoaded.
+    const modal = document.getElementById('modalDokumen');
+    const frame = document.getElementById('frameDokumen');
+    const judul = document.getElementById('judulDokumen');
+    const tombolTutup = document.getElementById('tutupDokumen');
+
+    if (!modal || !frame || !judul || !tombolTutup) {
+        console.error('Elemen modal preview dokumen tidak ditemukan.');
+        return;
+    }
+
+    function bukaModal(url, nama) {
+        if (!url) {
+            console.error('URL dokumen tidak ditemukan.');
+            return;
+        }
+
+        judul.textContent = nama || 'Preview Dokumen';
+        modal.hidden = false;
+        modal.removeAttribute('hidden');
+        modal.setAttribute('aria-hidden', 'false');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+
+        // Muat dokumen setelah modal ditampilkan.
+        frame.src = url;
+        tombolTutup.focus();
+    }
+
+    function tutupModal() {
+        modal.hidden = true;
+        modal.setAttribute('hidden', '');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.style.display = 'none';
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+
+    // Event delegation: tangani klik tombol Lihat dari daftar berkas.
+    document.addEventListener('click', function (event) {
+        const tombol = event.target.closest('.btn-preview-dokumen');
+        if (tombol) {
+            event.preventDefault();
+            bukaModal(tombol.getAttribute('data-url'), tombol.getAttribute('data-name'));
+            return;
+        }
+
+        if (event.target === tombolTutup) {
+            event.preventDefault();
+            tutupModal();
+            return;
+        }
+
+        if (event.target === modal) {
+            tutupModal();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) {
+            tutupModal();
+        }
+    });
+})();
+</script>
 
 @endsection

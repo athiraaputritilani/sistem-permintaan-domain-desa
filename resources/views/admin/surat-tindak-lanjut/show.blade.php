@@ -427,6 +427,148 @@
             text-align: center;
         }
     }
+
+    /* POPUP PREVIEW SURAT ADMIN */
+    .stl-preview-overlay[hidden] {
+        display: none !important;
+    }
+
+    .stl-preview-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, .72);
+        backdrop-filter: blur(3px);
+    }
+
+    .stl-preview-modal {
+        width: min(1250px, 100%);
+        height: min(94vh, 950px);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    .stl-preview-header {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px 20px;
+        border-bottom: 1px solid #e5eaf1;
+        background: #fff;
+    }
+
+    .stl-preview-title {
+        min-width: 0;
+        color: #25334d;
+        font-size: 14px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .stl-preview-tools {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-shrink: 0;
+    }
+
+    .stl-preview-download,
+    .stl-preview-close {
+        min-height: 38px;
+        border: 0;
+        border-radius: 9px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .stl-preview-download {
+        padding: 0 14px;
+        color: #fff;
+        background: #245c91;
+    }
+
+    .stl-preview-download:hover {
+        background: #174d7b;
+    }
+
+    .stl-preview-close {
+        width: 38px;
+        color: #475569;
+        background: #eef2f7;
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    .stl-preview-close:hover {
+        color: #b42318;
+        background: #fee4e2;
+    }
+
+    .stl-preview-body {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        background: #e9eef4;
+    }
+
+    .stl-preview-frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #e9eef4;
+    }
+
+    .stl-preview-loading {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #64748b;
+        background: #e9eef4;
+        font-size: 13px;
+        pointer-events: none;
+    }
+
+    .stl-preview-loading.is-hidden {
+        display: none;
+    }
+
+    @media (max-width: 650px) {
+        .stl-preview-overlay {
+            padding: 0;
+        }
+
+        .stl-preview-modal {
+            width: 100%;
+            height: 100vh;
+            border-radius: 0;
+        }
+
+        .stl-preview-header {
+            padding: 10px 12px;
+        }
+
+        .stl-preview-download {
+            padding: 0 9px;
+            font-size: 11px;
+        }
+    }
+
 </style>
 
 
@@ -948,10 +1090,16 @@
                     Kembali ke Daftar
                 </a>
 
-                <a href="{{ route('surat-tindak-lanjut.akses', $surat->id) }}"
-                   class="stl-btn stl-btn-primary">
+                <button
+                    type="button"
+                    class="stl-btn stl-btn-primary"
+                    id="btnPreviewSuratAdmin"
+                    data-surat-url="{{ route('surat-tindak-lanjut.akses', $surat->id) }}"
+                    data-surat-nomor="{{ $surat->nomor_surat ?? 'Surat Tindak Lanjut' }}"
+                    onclick="event.preventDefault(); document.getElementById('modalPreviewSuratAdmin').hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('framePreviewSuratAdmin').src = this.dataset.suratUrl; return false;"
+                >
                     Lihat Surat
-                </a>
+                </button>
 
             </div>
 
@@ -960,5 +1108,110 @@
     </div>
 
 </div>
+
+
+{{-- POPUP PREVIEW SURAT TINDAK LANJUT --}}
+<div class="stl-preview-overlay" id="modalPreviewSuratAdmin" hidden>
+    <section
+        class="stl-preview-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judulPreviewSuratAdmin"
+    >
+        <header class="stl-preview-header">
+            <div class="stl-preview-title" id="judulPreviewSuratAdmin">
+                Preview Surat Tindak Lanjut
+            </div>
+
+            <div class="stl-preview-tools">
+
+                <button
+                    type="button"
+                    class="stl-preview-close"
+                    id="btnTutupPreviewSuratAdmin"
+                    aria-label="Tutup preview"
+                >
+                    &times;
+                </button>
+            </div>
+        </header>
+
+        <div class="stl-preview-body">
+            <div class="stl-preview-loading" id="loadingPreviewSuratAdmin">
+                Memuat surat...
+            </div>
+
+            <iframe
+                class="stl-preview-frame"
+                id="framePreviewSuratAdmin"
+                src="about:blank"
+                title="Preview Surat Tindak Lanjut"
+            ></iframe>
+        </div>
+    </section>
+</div>
+
+<script>
+(function () {
+    const tombolLihat = document.getElementById('btnPreviewSuratAdmin');
+    const modal = document.getElementById('modalPreviewSuratAdmin');
+    const frame = document.getElementById('framePreviewSuratAdmin');
+    const tombolTutup = document.getElementById('btnTutupPreviewSuratAdmin');
+    const judul = document.getElementById('judulPreviewSuratAdmin');
+
+    function bukaPreviewSurat() {
+        if (!tombolLihat || !modal || !frame) return;
+
+        const url = tombolLihat.dataset.suratUrl;
+        const nomor = tombolLihat.dataset.suratNomor || 'Surat Tindak Lanjut';
+
+        if (!url) {
+            alert('Alamat surat tidak ditemukan.');
+            return;
+        }
+
+        if (judul) {
+            judul.textContent = 'Preview - ' + nomor;
+        }
+
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        frame.src = url;
+    }
+
+    function tutupPreviewSurat() {
+        if (!modal || !frame) return;
+
+        modal.hidden = true;
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+    }
+
+    if (tombolLihat) {
+        tombolLihat.addEventListener('click', function (event) {
+            event.preventDefault();
+            bukaPreviewSurat();
+        });
+    }
+
+    if (tombolTutup) {
+        tombolTutup.addEventListener('click', tutupPreviewSurat);
+    }
+
+    if (modal) {
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                tutupPreviewSurat();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal && !modal.hidden) {
+            tutupPreviewSurat();
+        }
+    });
+})();
+</script>
 
 @endsection

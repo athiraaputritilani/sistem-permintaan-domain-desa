@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="id">
 
@@ -24,9 +24,9 @@
 
     <!-- CSS Eksternal -->
 
-    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=6">
 
-    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=6">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
 
@@ -43,6 +43,191 @@
         .menu a.active .menu-icon {
             color: #5945e8;
         }
+    
+        /* =========================================
+           TEMA SIPDD OPERATOR - NAVY & BIRU
+           Khusus halaman Ajukan Domain
+        ========================================= */
+        .sidebar {
+            background: #123B60 !important;
+            border-right: 1px solid #0E3150 !important;
+        }
+
+        .brand {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 10px !important;
+            padding: 5px 4px 22px !important;
+            margin: 0 5px 24px !important;
+            border-bottom: 1px solid rgba(220, 235, 248, .18) !important;
+            text-align: center !important;
+        }
+
+        .brand-logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .brand-text h3 {
+            color: #FFFFFF !important;
+            font-size: 21px !important;
+            line-height: 1.25;
+            font-weight: 700 !important;
+        }
+
+        .brand-text p {
+            color: #D5E4F1 !important;
+            font-size: 11px !important;
+        }
+
+        .menu-title {
+            color: #AFC3D5 !important;
+        }
+
+        .menu a {
+            color: #E5EEF6 !important;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #245C91 !important;
+            color: #FFFFFF !important;
+        }
+
+        .menu a .menu-icon,
+        .menu a:hover .menu-icon,
+        .menu a.active .menu-icon {
+            color: #FFFFFF !important;
+        }
+
+        .logout-btn {
+            background: #245C91 !important;
+            color: #FFFFFF !important;
+        }
+
+        .logout-btn:hover {
+            background: #1B4A73 !important;
+        }
+
+        /* Hilangkan ruang kosong akibat grid yang meregangkan panel kanan. */
+        .content-grid {
+            align-items: start !important;
+            grid-template-columns: minmax(0, 2.15fr) minmax(270px, .85fr) !important;
+            gap: 18px !important;
+        }
+
+        .form-card {
+            min-width: 0;
+        }
+
+        .requirements-card {
+            align-self: start !important;
+            height: fit-content !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            position: sticky;
+            top: 18px;
+            padding: 20px !important;
+        }
+
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 13px;
+            line-height: 1.55;
+        }
+
+        .requirement-number,
+        .document-icon {
+            background: #E8F0F7 !important;
+            color: #245C91 !important;
+            border-color: #D5E3F0 !important;
+        }
+
+        .document-item:focus-within {
+            border-color: #9BB9D4 !important;
+            background: #F8FBFE !important;
+        }
+
+        .upload-label {
+            border-color: #C7D8E8 !important;
+            color: #245C91 !important;
+            background: #F3F7FB !important;
+        }
+
+        .upload-label:hover {
+            background: #E5EEF6 !important;
+            border-color: #9BB9D4 !important;
+        }
+
+        .check-btn,
+        .submit-btn {
+            background: #245C91 !important;
+            border-color: #245C91 !important;
+            color: #FFFFFF !important;
+        }
+
+        .check-btn:hover,
+        .submit-btn:hover {
+            background: #1B4A73 !important;
+            border-color: #1B4A73 !important;
+        }
+
+        .tips {
+            background: #EDF4FA !important;
+            color: #526B82 !important;
+        }
+
+        .tips strong {
+            color: #245C91 !important;
+        }
+
+        .legal-note {
+            background: #F7FAFD;
+            border-radius: 9px;
+            padding: 13px !important;
+            margin-top: 14px !important;
+            border: 1px solid #E4EDF5 !important;
+        }
+
+        .legal-note strong {
+            color: #245C91;
+        }
+
+        .avatar {
+            background: #245C91 !important;
+        }
+
+        @media (max-width: 1050px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .requirements-card {
+                position: static;
+                order: -1;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .brand {
+                padding: 0 0 15px !important;
+                margin: 0 0 18px !important;
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+        }
+
     </style>
 
 </head>
@@ -95,7 +280,7 @@
 
 
 
-            <div class="brand-icon">S</div>
+            <img src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}" alt="Logo Diskominfotik Kabupaten Indragiri Hulu" class="brand-logo">
 
 
 
@@ -171,7 +356,7 @@
 
 
 
-            <form action="{{ route('operator.logout') }}" method="POST">
+            <form action="{{ route('logout') }}" method="POST">
 
                 @csrf
 
@@ -1784,3 +1969,5 @@
 </body>
 
 </html>
+
+

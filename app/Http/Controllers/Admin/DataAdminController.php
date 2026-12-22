@@ -53,22 +53,38 @@ class DataAdminController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->validasi($request);
+        // Pastikan hanya ada satu akun Admin di database.
+        $jumlahAdmin = DB::transaction(function () {
+        $admin = User::where('role', 'admin')
+            ->lockForUpdate()
+            ->count();
 
-        $user = new User();
-        $user->forceFill([
-            'name'      => $data['name'],
-            'email'     => $data['email'],
-            'no_hp'     => $data['no_hp'] ?? null,
-            'jabatan'   => $data['jabatan'],
-            'password'  => Hash::make($data['password']),
-            'role'      => 'admin',
-            'is_active' => true,
-        ])->save();
+        return $admin;
+    });
 
+    if ($jumlahAdmin >= 1) {
         return redirect()
             ->route('admin.dataadmin.index')
-            ->with('sukses', "Admin {$user->name} berhasil ditambahkan.");
+            ->with('galat', 'Akun Admin sudah terdaftar. Sistem hanya mengizinkan satu akun Admin.');
+    }
+
+    $data = $this->validasi($request);
+
+    $user = new User();
+
+    $user->forceFill([
+        'name'      => $data['name'],
+        'email'     => $data['email'],
+        'no_hp'     => $data['no_hp'] ?? null,
+        'jabatan'   => $data['jabatan'],
+        'password'  => Hash::make($data['password']),
+        'role'      => 'admin',
+        'is_active' => true,
+    ])->save();
+
+    return redirect()
+        ->route('admin.dataadmin.index')
+        ->with('sukses', "Admin {$user->name} berhasil ditambahkan.");
     }
 
     public function update(Request $request, User $user)

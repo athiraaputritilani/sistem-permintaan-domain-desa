@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=7">
 
     <style>
         * {
@@ -66,9 +66,9 @@
 
         .filter-btn:hover,
         .filter-btn.active {
-            background: #5945e8;
+            background: #245C91;
             color: white;
-            border-color: #5945e8;
+            border-color: #245C91;
         }
 
         .status-search {
@@ -92,7 +92,7 @@
             border: 0;
             padding: 9px 17px;
             border-radius: 8px;
-            background: #5945e8;
+            background: #245C91;
             color: white;
             font-family: inherit;
             font-size: 10px;
@@ -155,7 +155,7 @@
         }
 
         .status-violet {
-            background: #eee9ff;
+            background: #E8F0F7;
             color: #6941c6;
         }
 
@@ -169,7 +169,7 @@
             text-decoration: none;
             padding: 6px 12px;
             background: #edf0ff;
-            color: #5145e8;
+            color: #245C91;
             border-radius: 7px;
             font-size: 9px;
             font-weight: 600;
@@ -205,7 +205,7 @@
         .revision-btn {
             display: inline-block;
             padding: 10px 17px;
-            background: #5945e8;
+            background: #245C91;
             color: white;
             border-radius: 8px;
             text-decoration: none;
@@ -214,7 +214,7 @@
         }
 
         .revision-btn:hover {
-            background: #4032c8;
+            background: #1B4A73;
         }
 
         .empty-state {
@@ -257,7 +257,7 @@
         }
 
         .history-list {
-            border-left: 2px solid #e7e5ff;
+            border-left: 2px solid #D9E6F2;
             padding-left: 15px;
             margin: 15px 0;
         }
@@ -276,7 +276,7 @@
             top: 3px;
             width: 9px;
             height: 9px;
-            background: #5945e8;
+            background: #245C91;
             border-radius: 50%;
         }
 
@@ -349,8 +349,8 @@
         }
 
         .modal-icon.approved {
-            background: #eee9ff;
-            color: #5945e8;
+            background: #E8F0F7;
+            color: #245C91;
         }
 
         .sipdd-modal h3 {
@@ -385,7 +385,7 @@
         }
 
         .modal-primary {
-            background: #5945e8;
+            background: #245C91;
             color: white;
         }
 
@@ -475,7 +475,7 @@
             padding: 9px 14px;
             border: 0;
             border-radius: 8px;
-            background: #5945e8;
+            background: #245C91;
             color: #fff;
             text-decoration: none;
             font-family: inherit;
@@ -486,7 +486,7 @@
         }
 
         .surat-operator-btn:hover {
-            background: #4032c8;
+            background: #1B4A73;
             color: #fff;
         }
 
@@ -498,6 +498,171 @@
             color: #07865f;
             font-size: 9px;
             font-weight: 600;
+        }
+
+        /* MODAL PREVIEW SURAT TINDAK LANJUT */
+        .surat-preview-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(12, 29, 47, .76);
+            backdrop-filter: blur(4px);
+        }
+
+        .surat-preview-overlay[hidden] {
+            display: none !important;
+        }
+
+        .surat-preview-modal {
+            width: min(1100px, 100%);
+            height: min(92vh, 900px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 20px 65px rgba(0,0,0,.28);
+        }
+
+        .surat-preview-header {
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px 10px 20px;
+            border-bottom: 1px solid #e5eaf0;
+            background: #fff;
+        }
+
+        .surat-preview-heading {
+            min-width: 0;
+            color: #19344d;
+            font-size: 13px;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .surat-preview-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .surat-preview-download,
+        .surat-preview-close {
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border: 0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .surat-preview-download {
+            color: #fff;
+            background: #245c91;
+        }
+
+        .surat-preview-download:hover {
+            background: #194a76;
+        }
+
+        .surat-preview-close {
+            width: 36px;
+            padding: 0;
+            color: #52677b;
+            background: #edf3f8;
+            font-size: 21px;
+        }
+
+        .surat-preview-close:hover {
+            color: #fff;
+            background: #d94b4b;
+        }
+
+        .surat-preview-body {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            background: #e9eef4;
+        }
+
+        .surat-preview-loading {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: #64748b;
+            background: #e9eef4;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .surat-preview-loading.hidden {
+            display: none;
+        }
+
+        .surat-preview-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #dbeafe;
+            border-top-color: #245c91;
+            border-radius: 50%;
+            animation: putarPreviewSurat .8s linear infinite;
+        }
+
+        @keyframes putarPreviewSurat {
+            to { transform: rotate(360deg); }
+        }
+
+        .surat-preview-frame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .surat-preview-overlay {
+                padding: 7px;
+            }
+
+            .surat-preview-modal {
+                height: 96vh;
+                border-radius: 10px;
+            }
+
+            .surat-preview-header {
+                padding: 9px;
+            }
+
+            .surat-preview-heading {
+                font-size: 11px;
+            }
+
+            .surat-preview-download {
+                padding: 8px 9px;
+                font-size: 10px;
+            }
         }
 
         @keyframes modalShow {
@@ -533,7 +698,7 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=7">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
 
@@ -564,7 +729,7 @@
 <aside class="sidebar">
 
     <div class="brand">
-        <div class="brand-icon">S</div>
+        <img src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}" alt="Logo Diskominfotik Kabupaten Indragiri Hulu" class="brand-logo">
 
         <div class="brand-text">
             <h3>SIPDD</h3>
@@ -594,7 +759,7 @@
     </nav>
 
     <div class="sidebar-bottom">
-        <form action="{{ route('operator.logout') }}" method="POST">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="logout-btn">Keluar</button>
         </form>
@@ -774,7 +939,7 @@
 
             <div class="empty-state">
 
-                <div class="icon">📄</div>
+                <div class="icon">ðŸ“„</div>
 
                 <h3>Belum Ada Permohonan</h3>
 
@@ -961,14 +1126,15 @@
 
                     <div class="surat-operator-actions">
 
-                        <a
-                            href="{{ route('surat-tindak-lanjut.akses', $suratOperator->id) }}"
+                        <button
+                            type="button"
                             class="surat-operator-btn"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            data-surat-url="{{ route('surat-tindak-lanjut.akses', $suratOperator->id) }}"
+                            data-surat-nomor="{{ $suratOperator->nomor_surat ?? 'Surat Tindak Lanjut' }}"
+                            id="btnLihatSurat"
                         >
-                            Lihat / Unduh Surat PDF
-                        </a>
+                            Lihat Surat
+                        </button>
 
                     </div>
 
@@ -995,6 +1161,55 @@
 
 </main>
 
+
+<!-- MODAL PREVIEW SURAT TINDAK LANJUT -->
+<div class="surat-preview-overlay" id="modalPreviewSurat" hidden>
+    <section
+        class="surat-preview-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="judulPreviewSurat"
+    >
+        <header class="surat-preview-header">
+            <div class="surat-preview-heading" id="judulPreviewSurat">
+                Preview Surat Tindak Lanjut
+            </div>
+
+            <div class="surat-preview-actions">
+                <button
+                    type="button"
+                    class="surat-preview-download"
+                    id="btnDownloadSurat"
+                >
+                    Download / Simpan PDF
+                </button>
+
+                <button
+                    type="button"
+                    class="surat-preview-close"
+                    id="btnTutupPreviewSurat"
+                    aria-label="Tutup preview"
+                >
+                    &times;
+                </button>
+            </div>
+        </header>
+
+        <div class="surat-preview-body">
+            <div class="surat-preview-loading" id="loadingPreviewSurat">
+                <div class="surat-preview-spinner"></div>
+                <span>Memuat surat...</span>
+            </div>
+
+            <iframe
+                id="framePreviewSurat"
+                class="surat-preview-frame"
+                src="about:blank"
+                title="Preview Surat Tindak Lanjut"
+            ></iframe>
+        </div>
+    </section>
+</div>
 
 <!-- OVERLAY PENGAJUAN TERKIRIM -->
 @if(session('pengajuan_terkirim') && !$notifikasiPersetujuan)
@@ -1080,12 +1295,119 @@
 @endif
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
+        const tombolLihat = document.getElementById('btnLihatSurat');
+        const modal = document.getElementById('modalPreviewSurat');
+        const frame = document.getElementById('framePreviewSurat');
+        const tombolTutup = document.getElementById('btnTutupPreviewSurat');
+        const tombolDownload = document.getElementById('btnDownloadSurat');
+        const judul = document.getElementById('judulPreviewSurat');
+        const loading = document.getElementById('loadingPreviewSurat');
+
+        function bukaPreviewSurat() {
+            if (!tombolLihat || !modal || !frame) return;
+
+            const url = tombolLihat.dataset.suratUrl;
+            const nomor = tombolLihat.dataset.suratNomor || 'Surat Tindak Lanjut';
+
+            if (!url) {
+                alert('Alamat surat tidak ditemukan.');
+                return;
+            }
+
+            judul.textContent = 'Preview - ' + nomor;
+            loading?.classList.remove('hidden');
+
+            // Tampilkan modal di halaman yang sama, bukan membuka tab baru.
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            frame.src = url;
+        }
+
+        function tutupPreviewSurat() {
+            if (!modal || !frame) return;
+
+            modal.hidden = true;
+            frame.src = 'about:blank';
+            loading?.classList.remove('hidden');
+            document.body.style.overflow = '';
+        }
+
+        if (tombolLihat) {
+            tombolLihat.addEventListener('click', bukaPreviewSurat);
+        }
+
+        if (frame) {
+            frame.addEventListener('load', function () {
+                if (frame.src !== 'about:blank') {
+                    loading?.classList.add('hidden');
+                }
+            });
+        }
+
+        if (tombolTutup) {
+            tombolTutup.addEventListener('click', tutupPreviewSurat);
+        }
+
+        if (modal) {
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    tutupPreviewSurat();
+                }
+            });
+        }
+
+        if (tombolDownload && frame) {
+            tombolDownload.addEventListener('click', function () {
+                try {
+                    if (!frame.contentWindow || !frame.contentDocument ||
+                        !frame.contentDocument.body ||
+                        frame.contentDocument.body.innerHTML.trim() === '') {
+                        alert('Surat belum selesai dimuat. Silakan tunggu sebentar.');
+                        return;
+                    }
+
+                    // Membuka dialog cetak dari surat yang tampil di popup.
+                    // Pilih "Save as PDF" untuk menyimpan surat sebagai PDF.
+                    frame.contentWindow.focus();
+                    frame.contentWindow.print();
+                } catch (error) {
+                    alert('Surat belum dapat dicetak. Pastikan preview sudah selesai dimuat.');
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && modal && !modal.hidden) {
+                tutupPreviewSurat();
+            }
+        });
+
         if (window.lucide) {
             window.lucide.createIcons();
         }
-    });
+    })();
 </script>
 
+
+<style>
+/* Pengunci tema Operator SIPDD */
+.sidebar { background:#123B60 !important; border-right-color:#0E3150 !important; }
+.brand { display:flex !important; flex-direction:column !important; align-items:center !important; gap:10px !important; padding:5px 4px 22px !important; margin:0 5px 24px !important; border-bottom:1px solid rgba(220,235,248,.18) !important; text-align:center !important; }
+.brand-logo { width:76px !important; height:76px !important; object-fit:contain !important; display:block !important; }
+.brand-text h3 { color:#fff !important; font-size:21px !important; }
+.brand-text p { color:#D5E4F1 !important; font-size:11px !important; }
+.menu-title { color:#AFC3D5 !important; }
+.menu a { color:#E5EEF6 !important; }
+.menu a:hover, .menu a.active { background:#245C91 !important; color:#fff !important; }
+.menu a .menu-icon, .menu a.active .menu-icon, .menu a:hover .menu-icon { color:#fff !important; }
+.logout-btn { background:#245C91 !important; color:#fff !important; }
+.filter-btn.active, .filter-btn:hover, .status-search button, .revision-btn, .modal-primary, .surat-operator-btn { background:#245C91 !important; border-color:#245C91 !important; color:#fff !important; }
+.detail-btn { background:#E8F0F7 !important; color:#245C91 !important; }
+.revision-btn:hover, .status-search button:hover, .surat-operator-btn:hover { background:#1B4A73 !important; }
+@media(max-width:650px) { .brand-logo { width:42px !important; height:42px !important; } }
+</style>
 </body>
 </html>
+
+

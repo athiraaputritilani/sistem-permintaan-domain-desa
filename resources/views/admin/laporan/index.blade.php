@@ -65,8 +65,8 @@
 
     .laporan-field input:focus,
     .laporan-field select:focus {
-        border-color: #5145e8;
-        box-shadow: 0 0 0 3px rgba(81, 69, 232, .09);
+        border-color: #245C91;
+        box-shadow: 0 0 0 3px rgba(36, 92, 145, .10);
     }
 
     .laporan-actions {
@@ -100,20 +100,24 @@
     }
 
     .laporan-btn-primary {
-        background: #5145e8;
-        border-color: #5145e8;
+        background: #245C91;
+        border-color: #245C91;
         color: white;
-        box-shadow: 0 7px 14px rgba(81, 69, 232, .18);
+        box-shadow: 0 7px 14px rgba(36, 92, 145, .18);
+    }
+
+    .laporan-btn-primary:hover {
+        background: #1B4A73;
     }
 
     .laporan-btn-soft {
-        background: #eef0ff;
-        border-color: #eef0ff;
-        color: #5145e8;
+        background: #E8F0F7;
+        border-color: #D7E4F0;
+        color: #245C91;
     }
 
     .laporan-reset {
-        color: #5145e8;
+        color: #245C91;
         text-decoration: none;
         font-size: 14px;
         font-weight: 600;
@@ -126,6 +130,7 @@
 
     .laporan-download summary {
         list-style: none;
+        cursor: pointer;
     }
 
     .laporan-download summary::-webkit-details-marker {
@@ -160,8 +165,8 @@
     }
 
     .laporan-download-menu button:hover {
-        background: #f1f2ff;
-        color: #5145e8;
+        background: #E8F0F7;
+        color: #245C91;
     }
 
     .laporan-card-head {
@@ -245,8 +250,8 @@
     }
 
     .laporan-status-purple {
-        background: #f0e8ff;
-        color: #8245e9;
+        background: #E8F0F7;
+        color: #245C91;
     }
 
     .laporan-status-amber {
@@ -296,8 +301,8 @@
         justify-content: center;
         padding: 10px 15px;
         border-radius: 12px;
-        background: #f0f1f4;
-        color: #4a5870;
+        background: #E8F0F7;
+        color: #245C91;
         text-decoration: none;
         font-size: 13px;
         font-weight: 600;
@@ -306,6 +311,7 @@
     .laporan-pg.off {
         color: #a0a8b6;
         cursor: default;
+        background: #f0f1f4;
     }
 
     .laporan-error {
@@ -315,6 +321,143 @@
         background: #fff0f0;
         color: #c83d3d;
         font-size: 13px;
+    }
+
+    /* POPUP PREVIEW PDF */
+
+    .laporan-preview-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        padding: 22px;
+        background: rgba(10, 25, 42, .68);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .laporan-preview-modal.is-open {
+        display: flex;
+    }
+
+    .laporan-preview-dialog {
+        position: relative;
+        width: min(1100px, 96vw);
+        height: min(92vh, 900px);
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 22px 70px rgba(0,0,0,.28);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .laporan-preview-head {
+        min-height: 58px;
+        padding: 10px 17px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #123B60;
+        color: #fff;
+    }
+
+    .laporan-preview-title {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .laporan-preview-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .laporan-preview-action {
+        border: 1px solid rgba(255,255,255,.35);
+        background: rgba(255,255,255,.12);
+        color: #fff;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .laporan-preview-action:hover {
+        background: rgba(255,255,255,.22);
+    }
+
+    .laporan-preview-action.primary {
+        background: #fff;
+        color: #123B60;
+        border-color: #fff;
+    }
+
+    .laporan-preview-action.primary:hover {
+        background: #E8F0F7;
+        border-color: #E8F0F7;
+    }
+
+    .laporan-preview-frame {
+        width: 100%;
+        flex: 1;
+        border: 0;
+        background: #eef2f6;
+    }
+
+    /* LOADING PDF */
+
+    .laporan-loading {
+        display: none;
+        position: absolute;
+        inset: 58px 0 35px;
+        z-index: 5;
+        background: #f4f7fb;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 13px;
+        color: #245C91;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .laporan-loading.show {
+        display: flex;
+    }
+
+    .laporan-loading .spinner {
+        width: 38px;
+        height: 38px;
+        border: 4px solid #D9E6F2;
+        border-top-color: #245C91;
+        border-radius: 50%;
+        animation: laporanSpin .8s linear infinite;
+    }
+
+    @keyframes laporanSpin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .laporan-loading small {
+        font-size: 11px;
+        font-weight: 400;
+        color: #71819b;
+    }
+
+    .laporan-preview-footer {
+        padding: 10px 16px;
+        color: #60718c;
+        font-size: 12px;
+        background: #f8fafc;
+        border-top: 1px solid #e3eaf1;
     }
 
     @media (max-width: 900px) {
@@ -343,6 +486,29 @@
         .laporan-card-head {
             align-items: flex-start;
             flex-direction: column;
+        }
+
+        .laporan-preview-modal {
+            padding: 7px;
+        }
+
+        .laporan-preview-dialog {
+            width: 100%;
+            height: 96vh;
+            border-radius: 10px;
+        }
+
+        .laporan-preview-head {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .laporan-preview-title {
+            font-size: 13px;
+        }
+
+        .laporan-preview-action {
+            padding: 7px 9px;
         }
     }
 </style>
@@ -420,7 +586,11 @@
 
             <div class="laporan-actions">
 
-                <button type="submit" class="laporan-btn laporan-btn-primary">
+                <button
+                    type="button"
+                    id="btnTampilkanLaporan"
+                    class="laporan-btn laporan-btn-primary"
+                >
                     Tampilkan
                 </button>
 
@@ -608,14 +778,287 @@
 
 </div>
 
+
+{{-- POPUP PRATINJAU LAPORAN --}}
+<div
+    class="laporan-preview-modal"
+    id="laporanPreviewModal"
+    aria-hidden="true"
+>
+    <div
+        class="laporan-preview-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="laporanPreviewTitle"
+    >
+
+        <div class="laporan-preview-head">
+
+            <div class="laporan-preview-title" id="laporanPreviewTitle">
+                Pratinjau Laporan
+            </div>
+
+            <div class="laporan-preview-actions">
+
+                <button
+                    type="button"
+                    class="laporan-preview-action"
+                    id="laporanPreviewPrint"
+                >
+                    Cetak
+                </button>
+
+                <a
+                    href="#"
+                    id="laporanPreviewDownload"
+                    class="laporan-preview-action primary"
+                >
+                    Unduh PDF
+                </a>
+
+                <a
+                    href="#"
+                    id="laporanPreviewOpenTab"
+                    class="laporan-preview-action"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Buka tab baru
+                </a>
+
+                <button
+                    type="button"
+                    class="laporan-preview-action"
+                    id="laporanPreviewClose"
+                >
+                    Tutup ✕
+                </button>
+
+            </div>
+
+        </div>
+
+        {{-- LOADING --}}
+        <div id="laporanLoading" class="laporan-loading">
+
+            <div class="spinner"></div>
+
+            <span>Sedang menyiapkan laporan PDF...</span>
+
+            <small>Mohon tunggu sebentar.</small>
+
+        </div>
+
+        {{-- PDF --}}
+        <iframe
+            id="laporanPreviewFrame"
+            class="laporan-preview-frame"
+            title="Pratinjau PDF Laporan"
+            src="about:blank"
+        ></iframe>
+
+        <div class="laporan-preview-footer">
+            Pratinjau PDF laporan berdasarkan filter yang dipilih.
+        </div>
+
+    </div>
+</div>
+
+
 <script>
-    document.addEventListener('click', function (e) {
+document.addEventListener('DOMContentLoaded', function () {
+
+    const button = document.getElementById('btnTampilkanLaporan');
+    const modal = document.getElementById('laporanPreviewModal');
+    const frame = document.getElementById('laporanPreviewFrame');
+    const loading = document.getElementById('laporanLoading');
+
+    const closeButton = document.getElementById('laporanPreviewClose');
+    const printButton = document.getElementById('laporanPreviewPrint');
+    const downloadLink = document.getElementById('laporanPreviewDownload');
+    const openTab = document.getElementById('laporanPreviewOpenTab');
+
+    const form = button ? button.closest('form') : null;
+
+    if (
+        !button ||
+        !modal ||
+        !frame ||
+        !loading ||
+        !form
+    ) {
+        return;
+    }
+
+    let loadingTimer = null;
+
+    function showLoading() {
+        loading.classList.add('show');
+
+        clearTimeout(loadingTimer);
+
+        /*
+         * Pengaman jika browser tidak memberikan event load
+         * karena PDF gagal dimuat.
+         */
+        loadingTimer = setTimeout(function () {
+            loading.classList.remove('show');
+        }, 30000);
+    }
+
+    function hideLoading() {
+        clearTimeout(loadingTimer);
+        loading.classList.remove('show');
+    }
+
+    function closePreview() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+
+        hideLoading();
+
+        frame.src = 'about:blank';
+    }
+
+    /*
+     * Sembunyikan loading setelah browser selesai
+     * memuat dokumen PDF di dalam iframe.
+     */
+    frame.addEventListener('load', function () {
+
+        if (frame.src !== 'about:blank') {
+            hideLoading();
+        }
+
+    });
+
+    /*
+     * Tombol TAMPILKAN
+     */
+    button.addEventListener('click', function () {
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        const formData = new FormData(form);
+        const params = new URLSearchParams();
+
+        ['dari', 'sampai', 'status', 'kecamatan'].forEach(function (key) {
+
+            const value = formData.get(key);
+
+            if (
+                value !== null &&
+                String(value).trim() !== ''
+            ) {
+                params.set(key, value);
+            }
+
+        });
+
+        const baseUrl = @json(route('admin.laporan.cetak'));
+
+        const queryString = params.toString();
+
+        const previewUrl = baseUrl +
+            (queryString ? '?' + queryString : '');
+
+        const downloadUrl = previewUrl +
+            (queryString ? '&' : '?') +
+            'unduh=1';
+
+        /*
+         * Atur alamat PDF untuk masing-masing tombol.
+         */
+        openTab.href = previewUrl;
+        downloadLink.href = downloadUrl;
+
+        /*
+         * Tampilkan popup dan loading.
+         */
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+
+        showLoading();
+
+        /*
+         * Mulai memuat PDF.
+         */
+        frame.src = previewUrl;
+
+    });
+
+    /*
+     * Tombol CETAK di dalam popup.
+     */
+    printButton.addEventListener('click', function () {
+
+        try {
+
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+
+        } catch (error) {
+
+            window.open(
+                openTab.href,
+                '_blank',
+                'noopener'
+            );
+
+        }
+
+    });
+
+    /*
+     * Tombol TUTUP.
+     */
+    closeButton.addEventListener('click', closePreview);
+
+    /*
+     * Tutup ketika area gelap di luar popup diklik.
+     */
+    modal.addEventListener('click', function (event) {
+
+        if (event.target === modal) {
+            closePreview();
+        }
+
+    });
+
+    /*
+     * Tutup dengan tombol ESC.
+     */
+    document.addEventListener('keydown', function (event) {
+
+        if (
+            event.key === 'Escape' &&
+            modal.classList.contains('is-open')
+        ) {
+            closePreview();
+        }
+
+    });
+
+    /*
+     * Menutup menu download jika klik di luar menu.
+     */
+    document.addEventListener('click', function (event) {
+
         const menu = document.getElementById('laporanDownload');
 
-        if (menu && menu.open && !menu.contains(e.target)) {
+        if (
+            menu &&
+            menu.open &&
+            !menu.contains(event.target)
+        ) {
             menu.open = false;
         }
+
     });
+
+});
 </script>
 
 @endsection

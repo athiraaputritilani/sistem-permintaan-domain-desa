@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,6 +14,56 @@
 
     <!-- CSS LOGIN ADMIN -->
     <link rel="stylesheet" href="{{ asset('css/login.css') }}?v=6">
+
+    <style>
+        /* Identitas instansi pada panel kiri */
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .brand-logo-images {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .brand-logo-images img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-logo .logo-text {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            letter-spacing: .2px;
+            line-height: 1.2;
+            /* Disamakan dengan ukuran judul utama "Permintaan Domain Desa". */
+        }
+
+        @media (max-width: 480px) {
+            .brand-logo-images img {
+                width: 62px;
+                height: 62px;
+            }
+
+            .brand-logo {
+                gap: 7px;
+            }
+
+            .brand-logo-images {
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -28,7 +77,16 @@
         <span class="circle circle-2"></span>
 
         <div class="brand-logo">
-            <span class="logo-mark">S</span>
+            <div class="brand-logo-images">
+                <img
+                    src="{{ asset('images/logo-inhu.png') }}"
+                    alt="Logo Kabupaten Indragiri Hulu"
+                >
+                <img
+                    src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}"
+                    alt="Logo Dinas Komunikasi, Informatika dan Statistik"
+                >
+            </div>
             <span class="logo-text">SIPDD</span>
         </div>
 
@@ -59,7 +117,7 @@
             <h2>Selamat Datang</h2>
 
             <p class="subtitle">
-                Masuk untuk mengelola permohonan domain.
+               Masuk untuk mengakses layanan Sistem Informasi Permintaan Domain Desa.
             </p>
 
             <!-- PESAN ERROR -->
@@ -143,13 +201,6 @@
                 </button>
 
             </form>
-
-
-            <!-- LINK REGISTRASI -->
-            <p class="register">
-                Belum punya akun?
-                <a href="{{ route('register') }}" class="link">Daftar</a>
-            </p>
 
 
             <!-- KEMBALI KE HALAMAN UTAMA -->

@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,10 +13,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS UTAMA OPERATOR -->
-    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/operator-permohonan.css') }}?v=5">
 
     <!-- CSS TYPOGRAPHY OPERATOR -->
-    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=5">
 
     <!-- LUCIDE ICON -->
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
@@ -47,7 +47,7 @@
 
         .menu a.active .menu-icon,
         .menu a:hover .menu-icon {
-            color: #5945e8;
+            color: #245C91;
         }
 
         .menu a {
@@ -169,12 +169,12 @@
 
         .revision-actions button {
             color: white;
-            background: #5945e8;
+            background: #245C91;
             border: 0;
         }
 
         .revision-actions button:hover {
-            background: #4032c8;
+            background: #1B4A73;
         }
 
         .revision-actions a {
@@ -239,7 +239,7 @@
 <aside class="sidebar">
 
     <div class="brand">
-        <div class="brand-icon">S</div>
+        <img src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}" alt="Logo Diskominfotik Kabupaten Indragiri Hulu" class="brand-logo">
 
         <div class="brand-text">
             <h3>SIPDD</h3>
@@ -269,7 +269,7 @@
     </nav>
 
     <div class="sidebar-bottom">
-        <form action="{{ route('operator.logout') }}" method="POST">
+        <form action="{{ route('logout') }}" method="POST">
             @csrf
 
             <button type="submit" class="logout-btn">
@@ -444,5 +444,24 @@
     lucide.createIcons();
 </script>
 
+
+<style>
+/* Pengunci tema Operator SIPDD */
+.sidebar { background:#123B60 !important; border-right-color:#0E3150 !important; }
+.brand { display:flex !important; flex-direction:column !important; align-items:center !important; gap:10px !important; padding:5px 4px 22px !important; margin:0 5px 24px !important; border-bottom:1px solid rgba(220,235,248,.18) !important; text-align:center !important; }
+.brand-logo { width:76px !important; height:76px !important; object-fit:contain !important; display:block !important; }
+.brand-text h3 { color:#fff !important; font-size:21px !important; }
+.brand-text p { color:#D5E4F1 !important; font-size:11px !important; }
+.menu-title { color:#AFC3D5 !important; }
+.menu a { color:#E5EEF6 !important; }
+.menu a:hover, .menu a.active { background:#245C91 !important; color:#fff !important; }
+.menu a .menu-icon, .menu a.active .menu-icon, .menu a:hover .menu-icon { color:#fff !important; }
+.logout-btn { background:#245C91 !important; color:#fff !important; }
+.revision-actions button { background:#245C91 !important; color:#fff !important; }
+.revision-actions button:hover { background:#1B4A73 !important; }
+@media(max-width:650px) { .brand-logo { width:42px !important; height:42px !important; } }
+</style>
 </body>
 </html>
+
+

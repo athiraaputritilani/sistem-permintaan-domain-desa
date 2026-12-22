@@ -1,8 +1,8 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\OperatorAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DomainController;
 use App\Http\Controllers\Admin\LaporanController;
@@ -11,11 +11,14 @@ use App\Http\Controllers\Admin\PermohonanController;
 use App\Http\Controllers\Admin\DesaController;
 use App\Http\Controllers\Admin\DataAdminController;
 use App\Http\Controllers\Admin\SuratTindakLanjutController;
+use App\Http\Controllers\ProfilController;
+
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
+
 use App\Http\Controllers\OperatorPermohonanController;
 use App\Http\Controllers\OperatorStatusController;
 use App\Http\Controllers\OperatorDashboardController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -24,13 +27,13 @@ use App\Http\Controllers\OperatorDashboardController;
 */
 
 Route::get('/', function () {
-    return view('pilihan');
+    return redirect()->route('login');
 })->name('home');
 
 
 /*
 |--------------------------------------------------------------------------
-| LOGIN DAN REGISTRASI ADMIN
+| LOGIN SIPDD
 |--------------------------------------------------------------------------
 */
 
@@ -43,38 +46,6 @@ Route::middleware(['guest', 'nocache'])->group(function () {
         ->middleware('throttle:10,1')
         ->name('login.store');
 
-    Route::get('/daftar', [RegisterController::class, 'show'])
-        ->name('register');
-
-    Route::post('/daftar', [RegisterController::class, 'store'])
-        ->middleware('throttle:10,1')
-        ->name('register.store');
-
-});
-
-
-/*
-|--------------------------------------------------------------------------
-| LOGIN DAN REGISTRASI OPERATOR DESA
-|--------------------------------------------------------------------------
-*/
-
-Route::middleware(['guest', 'nocache'])->group(function () {
-
-    Route::get('/operator/login', [OperatorAuthController::class, 'showLogin'])
-        ->name('operator.login');
-
-    Route::post('/operator/login', [OperatorAuthController::class, 'login'])
-        ->middleware('throttle:10,1')
-        ->name('operator.login.submit');
-
-    Route::get('/operator/daftar', [OperatorAuthController::class, 'showRegister'])
-        ->name('operator.register');
-
-    Route::post('/operator/daftar', [OperatorAuthController::class, 'register'])
-        ->middleware('throttle:10,1')
-        ->name('operator.register.submit');
-
 });
 
 
@@ -86,7 +57,28 @@ Route::middleware(['guest', 'nocache'])->group(function () {
 
 Route::middleware(['auth', 'nocache'])->group(function () {
 
-    // Logout Admin
+    /*
+    |--------------------------------------------------------------------------
+    | PROFIL ADMIN DAN OPERATOR DESA
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/profil', [ProfilController::class, 'index'])
+        ->name('profil.index');
+
+    Route::put('/profil', [ProfilController::class, 'update'])
+        ->name('profil.update');
+
+    Route::put('/profil/password', [ProfilController::class, 'updatePassword'])
+        ->name('profil.password.update');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | LOGOUT ADMIN DAN OPERATOR
+    |--------------------------------------------------------------------------
+    */
+
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
 
@@ -116,32 +108,31 @@ Route::middleware(['auth', 'nocache'])->group(function () {
             ->whereNumber('id')
             ->name('admin.permohonan.keputusan');
 
+
         // LIHAT DOKUMEN PERSYARATAN
         Route::get('/admin/permohonan/{id}/dokumen/{dokumenId}', [
-            PermohonanController::class,'lihatDokumen'
+            PermohonanController::class,
+            'lihatDokumen'
         ])
             ->whereNumber('id')
             ->whereNumber('dokumenId')
             ->name('admin.permohonan.dokumen.lihat');
 
-        // DATA DOMAIN
 
+        // DATA DOMAIN
         Route::get('/admin/domain', [DomainController::class, 'index'])
             ->name('admin.domain.index');
 
-        // Mengubah status domain Aktif / Nonaktif
         Route::put('/admin/domain/{domain}/status', [
             DomainController::class,
             'updateStatus'
         ])->name('admin.domain.updateStatus');
 
-        // Monitoring domain secara manual
         Route::post('/admin/domain/{domain}/monitoring', [
             DomainController::class,
             'monitor'
         ])->name('admin.domain.monitor');
 
-        // Riwayat monitoring domain
         Route::get('/admin/domain/monitoring', [
             DomainController::class,
             'monitoring'
@@ -151,6 +142,7 @@ Route::middleware(['auth', 'nocache'])->group(function () {
             DomainController::class,
             'cetakMonitoring'
         ])->name('admin.domain.monitoring.print');
+
 
         // DATA PENGGUNA
         Route::get('/admin/pengguna', [PenggunaController::class, 'index'])
@@ -193,26 +185,8 @@ Route::middleware(['auth', 'nocache'])->group(function () {
         Route::delete('/admin/desa/{desa}', [DesaController::class, 'destroy'])
             ->name('admin.desa.destroy');
 
-    });
 
-
-    // AKSES SURAT TINDAK LANJUT
-    // Admin dan Operator Desa dapat mengakses melalui pemeriksaan controller.
-    Route::get('/surat-tindak-lanjut/{id}/akses', [
-        SuratTindakLanjutController::class,
-        'akses'
-    ])->whereNumber('id')
-      ->name('surat-tindak-lanjut.akses');
-
-    /*
-    |--------------------------------------------------------------------------
-    | ADMIN DAN PIMPINAN
-    |--------------------------------------------------------------------------
-    */
-
-    Route::middleware('role:admin,pimpinan')->group(function () {
-
-        // HALAMAN LAPORAN
+        // LAPORAN
         Route::get('/admin/laporan', [LaporanController::class, 'index'])
             ->name('admin.laporan.index');
 
@@ -224,6 +198,34 @@ Route::middleware(['auth', 'nocache'])->group(function () {
 
         Route::get('/admin/laporan/excel', [LaporanController::class, 'excel'])
             ->name('admin.laporan.excel');
+
+
+        // SURAT TINDAK LANJUT
+        Route::get('/admin/surat-tindak-lanjut', [
+            SuratTindakLanjutController::class,
+            'index'
+        ])->name('admin.surat-tindak-lanjut.index');
+
+        Route::get('/admin/surat-tindak-lanjut/{id}', [
+            SuratTindakLanjutController::class,
+            'show'
+        ])
+            ->whereNumber('id')
+            ->name('admin.surat-tindak-lanjut.show');
+
+        Route::put('/admin/surat-tindak-lanjut/{id}', [
+            SuratTindakLanjutController::class,
+            'update'
+        ])
+            ->whereNumber('id')
+            ->name('admin.surat-tindak-lanjut.update');
+
+        Route::post('/admin/surat-tindak-lanjut/{id}/terbitkan', [
+            SuratTindakLanjutController::class,
+            'terbitkan'
+        ])
+            ->whereNumber('id')
+            ->name('admin.surat-tindak-lanjut.terbitkan');
 
     });
 
@@ -270,69 +272,55 @@ Route::middleware(['auth', 'nocache'])->group(function () {
             Route::get('/status/{id}', [
                 OperatorStatusController::class,
                 'show'
-            ])->whereNumber('id')
-            ->name('status.detail');
+            ])
+                ->whereNumber('id')
+                ->name('status.detail');
 
 
             // FORM PERBAIKAN PERMOHONAN
             Route::get('/permohonan/{id}/revisi', [
                 OperatorPermohonanController::class,
                 'editRevision'
-            ])->whereNumber('id')
-            ->name('permohonan.revisi');
+            ])
+                ->whereNumber('id')
+                ->name('permohonan.revisi');
 
 
             // KIRIM ULANG PERMOHONAN SETELAH REVISI
             Route::post('/permohonan/{id}/revisi', [
                 OperatorPermohonanController::class,
                 'resubmitRevision'
-            ])->whereNumber('id')
-            ->name('permohonan.revisi.submit');
+            ])
+                ->whereNumber('id')
+                ->name('permohonan.revisi.submit');
 
 
             // MENANDAI NOTIFIKASI SUDAH DIBACA
             Route::post('/notifikasi/{id}/dibaca', [
                 OperatorStatusController::class,
                 'tandaiDibaca'
-            ])->whereNumber('id')
-            ->name('notifikasi.dibaca');
-
-
-            // LOGOUT OPERATOR
-            Route::post('/logout', [
-                OperatorAuthController::class,
-                'logout'
-            ])->name('logout');
+            ])
+                ->whereNumber('id')
+                ->name('notifikasi.dibaca');
 
         });
 
-        // SURAT TINDAK LANJUT PERMOHONAN DOMAIN
 
-        // Menampilkan daftar surat
-        Route::get('/admin/surat-tindak-lanjut', [
-            SuratTindakLanjutController::class,
-            'index'
-        ])->name('admin.surat-tindak-lanjut.index');
+    /*
+    |--------------------------------------------------------------------------
+    | AKSES SURAT TINDAK LANJUT
+    |--------------------------------------------------------------------------
+    |
+    | Admin dan Operator dapat mengakses surat melalui pemeriksaan
+    | hak akses pada SuratTindakLanjutController.
+    |
+    */
 
-        // Detail surat
-        Route::get('/admin/surat-tindak-lanjut/{id}', [
-            SuratTindakLanjutController::class,
-            'show'
-        ])->whereNumber('id')
-          ->name('admin.surat-tindak-lanjut.show');
-
-        // Menyimpan perubahan draft surat
-        Route::put('/admin/surat-tindak-lanjut/{id}', [
-            SuratTindakLanjutController::class,
-            'update'
-        ])->whereNumber('id')
-          ->name('admin.surat-tindak-lanjut.update');
-
-        // Menerbitkan surat
-        Route::post('/admin/surat-tindak-lanjut/{id}/terbitkan', [
-            SuratTindakLanjutController::class,
-            'terbitkan'
-        ])->whereNumber('id')
-          ->name('admin.surat-tindak-lanjut.terbitkan');
+    Route::get('/surat-tindak-lanjut/{id}/akses', [
+        SuratTindakLanjutController::class,
+        'akses'
+    ])
+        ->whereNumber('id')
+        ->name('surat-tindak-lanjut.akses');
 
 });

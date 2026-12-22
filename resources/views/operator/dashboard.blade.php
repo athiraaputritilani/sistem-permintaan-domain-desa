@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -21,7 +21,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f4f5fa;
+            background: #F3F6FA;
             color: #20243a;
             min-height: 100vh;
             font-size: 14px;
@@ -35,8 +35,8 @@
             left: 0;
             width: 190px;
             height: 100vh;
-            background: #fff;
-            border-right: 1px solid #edf0f6;
+            background: #123B60;
+            border-right: 1px solid #0E3150;
             padding: 22px 14px;
             display: flex;
             flex-direction: column;
@@ -45,40 +45,42 @@
 
         .brand {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0 5px;
-            margin-bottom: 30px;
-        }
-
-        .brand-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: #5945e8;
-            color: #fff;
-            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            font-weight: 700;
+            gap: 10px;
+            padding: 5px 4px 22px;
+            margin: 0 5px 24px;
+            border-bottom: 1px solid rgba(220, 235, 248, .18);
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            display: block;
             flex-shrink: 0;
         }
 
         .brand-text h3 {
-            font-size: 15px;
+            color: #ffffff;
+            font-size: 21px;
+            line-height: 1.25;
             font-weight: 700;
+            letter-spacing: .2px;
         }
 
         .brand-text p {
-            font-size: 10px;
-            color: #8990a5;
+            margin-top: 3px;
+            font-size: 11px;
+            color: #D5E4F1;
             font-weight: 400;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #8b91a5;
+            color: #AFC3D5;
             font-weight: 600;
             margin: 0 7px 10px;
         }
@@ -90,7 +92,7 @@
             padding: 12px 10px;
             margin-bottom: 6px;
             border-radius: 10px;
-            color: #5b6680;
+            color: #E5EEF6;
             font-size: 13px;
             font-weight: 500;
             text-decoration: none;
@@ -99,8 +101,8 @@
 
         .menu a:hover,
         .menu a.active {
-            background: #edf0ff;
-            color: #5145e8;
+            background: #245C91;
+            color: #ffffff;
         }
 
         .menu a.active {
@@ -110,7 +112,7 @@
         .menu-icon {
             width: 19px;
             height: 19px;
-            color: #9aa7bd;
+            color: #B9CCDC;
             background: none !important;
             border-radius: 0;
             stroke-width: 2;
@@ -119,7 +121,7 @@
 
         .menu a.active .menu-icon,
         .menu a:hover .menu-icon {
-            color: #5945e8;
+            color: #ffffff;
         }
 
         /* KONTEN UTAMA */
@@ -200,7 +202,7 @@
         .avatar {
             width: 42px;
             height: 42px;
-            background: #6741ed;
+            background: #245C91;
             color: #fff;
             border-radius: 50%;
             display: flex;
@@ -286,13 +288,13 @@
 
         .dropdown-user-info strong {
             display: block;
-            font-size: 14px;
-            font-weight: 700;
+            font-size: 13px;
+            font-weight: 600;
             color: #20243a;
         }
 
         .dropdown-user-info p {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 400;
             color: #778198;
             margin-top: 3px;
@@ -310,15 +312,15 @@
             padding: 12px 10px;
             text-decoration: none;
             color: #20243a;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
             border-radius: 8px;
             transition: .2s;
         }
 
         .dropdown-link:hover {
-            background: #f5f4ff;
-            color: #5145e8;
+            background: #EAF1F8;
+            color: #245C91;
         }
 
         .dropdown-logout {
@@ -330,7 +332,7 @@
             color: #f04444;
             text-align: left;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             border-radius: 8px;
@@ -345,7 +347,7 @@
             min-height: 120px;
             padding: 25px 30px;
             border-radius: 15px;
-            background: linear-gradient(110deg, #5940e9, #8034ed);
+            background: linear-gradient(110deg, #123B60, #245C91);
             color: #fff;
             display: flex;
             align-items: center;
@@ -365,13 +367,13 @@
             font-size: 13px;
             font-weight: 400;
             line-height: 1.7;
-            color: #eeeaff;
+            color: #E8F0F7;
             max-width: 420px;
         }
 
         .welcome-btn {
             background: #fff;
-            color: #5945e8;
+            color: #245C91;
             border: none;
             border-radius: 9px;
             padding: 12px 19px;
@@ -384,7 +386,7 @@
         }
 
         .welcome-btn:hover {
-            background: #f0edff;
+            background: #E8F0F7;
         }
 
         /* KARTU STATISTIK */
@@ -428,11 +430,11 @@
         }
 
         .purple {
-            background: #eeeaff;
+            background: #E8F0F7;
         }
 
         .purple i {
-            background: #6048ed;
+            background: #245C91;
         }
 
         .orange {
@@ -452,11 +454,11 @@
         }
 
         .violet {
-            background: #f0e5ff;
+            background: #E8F0F7;
         }
 
         .violet i {
-            background: #8a42e9;
+            background: #245C91;
         }
 
         .stat-label {
@@ -506,7 +508,7 @@
         }
 
         .recent-header a {
-            color: #5145e8;
+            color: #245C91;
             text-decoration: none;
             font-size: 12px;
             font-weight: 600;
@@ -549,9 +551,9 @@
         }
 
         .progress-step.done .step-number {
-            background: #5945e8;
+            background: #245C91;
             color: #fff;
-            border-color: #5945e8;
+            border-color: #245C91;
         }
 
         .progress-line {
@@ -563,7 +565,7 @@
         }
 
         .progress-line.done {
-            background: #5945e8;
+            background: #245C91;
         }
 
         /* ALERT MONITORING DOMAIN */
@@ -626,7 +628,7 @@
             border: none;
             border-radius: 8px;
             padding: 10px 14px;
-            background: #5945e8;
+            background: #245C91;
             color: #fff;
             font-family: inherit;
             font-size: 12px;
@@ -635,7 +637,7 @@
         }
 
         .btn-alert-read:hover {
-            background: #4633ce;
+            background: #1B496F;
         }
 
         /* RESPONSIVE */
@@ -665,7 +667,13 @@
 
             .brand {
                 justify-content: center;
-                padding: 0;
+                padding: 0 0 15px;
+                margin: 0 0 18px;
+            }
+
+            .brand-logo {
+                width: 42px;
+                height: 42px;
             }
 
             .brand-text,
@@ -758,7 +766,12 @@
             font-weight: 600;
         }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/operator-typography.css') }}?v=5">
+<style>
+        .notification i { width: 18px; height: 18px; display: block; }
+        .dropdown-arrow i { width: 16px; height: 16px; display: block; }
+        .domain-alert h3 i { width: 16px; height: 16px; vertical-align: -3px; margin-right: 5px; }
+    </style>
 </head>
 
 <body>
@@ -782,7 +795,11 @@
     <aside class="sidebar">
 
         <div class="brand">
-            <div class="brand-icon">S</div>
+            <img
+                src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}"
+                alt="Logo Diskominfotik Kabupaten Indragiri Hulu"
+                class="brand-logo"
+            >
 
             <div class="brand-text">
                 <h3>SIPDD</h3>
@@ -830,7 +847,7 @@
                     placeholder="Cari..."
                 >
 
-                <div class="notification">●</div>
+                <div class="notification"><i data-lucide="bell" aria-hidden="true"></i></div>
 
                 <!-- PROFIL OPERATOR -->
                 <div class="profile-dropdown">
@@ -851,7 +868,7 @@
                             <span>Online</span>
                         </div>
 
-                        <span class="dropdown-arrow">⌄</span>
+                        <span class="dropdown-arrow"><i data-lucide="chevron-down" aria-hidden="true"></i></span>
                     </button>
 
                     <!-- MENU DROPDOWN -->
@@ -871,9 +888,8 @@
                         <div class="dropdown-divider"></div>
 
                         <a
-                            href="#"
+                            href="{{ route('profil.index') }}"
                             class="dropdown-link"
-                            onclick="return false;"
                         >
                             Profil Saya
                         </a>
@@ -890,7 +906,7 @@
 
                         <!-- LOGOUT -->
                         <form
-                            action="{{ route('operator.logout') }}"
+                            action="{{ route('logout') }}"
                             method="POST"
                         >
                             @csrf
@@ -946,9 +962,9 @@
                         <div class="domain-alert-content">
                             <h3>
                                 @if($domainKedaluwarsa)
-                                    ⚠ Domain Telah Kedaluwarsa
+                                    <i data-lucide="alert-triangle" aria-hidden="true"></i> Domain Telah Kedaluwarsa
                                 @else
-                                    ⚠ Peringatan Masa Aktif Domain
+                                    <i data-lucide="alert-triangle" aria-hidden="true"></i> Peringatan Masa Aktif Domain
                                 @endif
                             </h3>
 
@@ -1177,3 +1193,5 @@
 
 </body>
 </html>
+
+

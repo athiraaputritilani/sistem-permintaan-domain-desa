@@ -4,10 +4,10 @@
 ========================================= */
 
 :root {
-    --primary: #4F46E5;
-    --primary-dark: #3F37C9;
-    --brand-start: #332B9E;
-    --brand-end: #7D3BED;
+    --primary: #245C91;
+    --primary-dark: #194A76;
+    --brand-start: #123B60;
+    --brand-end: #2476A8;
     --ink: #0F172A;
     --slate: #64748B;
     --border: #E2E8F0;
@@ -131,9 +131,9 @@ body {
 
 .brand p {
     position: relative;
-    font-size: 16px;
-    line-height: 1.5;
-    color: #C7D2FF;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #DCEBFA;
 }
 
 /* Fitur */
@@ -413,7 +413,7 @@ a.btn {
 }
 
 .back-home:hover {
-    color: #5145e8;
+    color:  #245C91;
 }
 
 
@@ -670,7 +670,7 @@ input {
 }
 
 .card .back-home:hover {
-    color: #5145e8;
+    color: #245C91;
 }
 
 /* Responsif */

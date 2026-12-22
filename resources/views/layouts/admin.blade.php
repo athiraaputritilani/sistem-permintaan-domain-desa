@@ -21,6 +21,60 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <style>
+        /* Logo resmi Diskominfo pada sidebar */
+        .brand-logo {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            display: block;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        /* ==============================
+           PENYESUAIAN FONT DROPDOWN AKUN
+        ============================== */
+
+        /* Nama pengguna pada header */
+        .profile-btn .who strong {
+            font-size: 14px;
+        }
+
+        .profile-btn .who small {
+            font-size: 12px;
+        }
+
+        /* Bagian identitas dropdown */
+        .dropdown .dropdown-head strong {
+            font-size: 14px;
+        }
+
+        .dropdown .dropdown-head small {
+            font-size: 12px;
+        }
+
+        /* Menu dropdown */
+        .dropdown .dd-item {
+            font-size: 13px;
+        }
+
+        .dropdown .dd-item i {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Tombol keluar */
+        .dropdown .logout {
+            font-size: 13px;
+        }
+
+        .dropdown .logout i {
+            width: 16px;
+            height: 16px;
+        }
+    </style>
 </head>
 
 <body>
@@ -45,7 +99,11 @@
 
         <!-- Brand -->
         <div class="brand">
-            <span class="logo">S</span>
+            <img
+                src="{{ asset('images/logo_diskominfo-removebg-preview.png') }}"
+                alt="Logo Dinas Komunikasi, Informatika dan Statistik Kabupaten Indragiri Hulu"
+                class="brand-logo"
+            >
 
             <div>
                 <strong>SIPDD</strong>
@@ -197,7 +255,7 @@
 
                         </div>
 
-                        <a href="#" class="dd-item soon">
+                        <a href="{{ route('profil.index') }}" class="dd-item">
                             <i data-lucide="user-round"></i>
                             Profil Saya
                         </a>

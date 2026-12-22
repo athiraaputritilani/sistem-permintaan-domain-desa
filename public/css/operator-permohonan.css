@@ -712,3 +712,76 @@ body {
 
 }
 
+
+
+/* =========================================
+   TEMA SIPDD OPERATOR - NAVY & BLUE
+   Berlaku untuk Dashboard, Ajukan Domain,
+   Status & Riwayat, dan Perbaikan Permohonan.
+========================================= */
+.sidebar {
+    background: #123B60 !important;
+    border-right: 1px solid #0E3150 !important;
+}
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 5px 4px 22px;
+    margin: 0 5px 24px;
+    border-bottom: 1px solid rgba(220, 235, 248, .18);
+    text-align: center;
+}
+.brand-icon {
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    background-image: url('../images/logo_diskominfo-removebg-preview.png') !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+    color: transparent !important;
+    font-size: 0 !important;
+}
+.brand-logo {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    display: block;
+}
+.brand-text h3 {
+    color: #fff !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+}
+.brand-text p {
+    color: #D5E4F1 !important;
+    font-size: 11px !important;
+}
+.menu-title { color: #AFC3D5 !important; }
+.menu a {
+    color: #E5EEF6 !important;
+}
+.menu a:hover,
+.menu a.active {
+    background: #245C91 !important;
+    color: #fff !important;
+}
+.menu a .menu-icon,
+.menu a.active .menu-icon,
+.menu a:hover .menu-icon {
+    color: #fff !important;
+}
+.logout-btn {
+    background: #245C91 !important;
+    color: #fff !important;
+}
+.logout-btn:hover { background: #1B4A73 !important; }
+.avatar { background: #245C91 !important; }
+@media (max-width: 650px) {
+    .brand { padding: 0 0 15px !important; margin: 0 0 18px !important; }
+    .brand-icon, .brand-logo { width: 42px !important; height: 42px !important; }
+}
