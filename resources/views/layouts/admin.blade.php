@@ -33,10 +33,6 @@
             border-radius: 50%;
         }
 
-        /* ==============================
-           PENYESUAIAN FONT DROPDOWN AKUN
-        ============================== */
-
         /* Nama pengguna pada header */
         .profile-btn .who strong {
             font-size: 14px;
@@ -46,7 +42,7 @@
             font-size: 12px;
         }
 
-        /* Bagian identitas dropdown */
+        /* Identitas dropdown */
         .dropdown .dropdown-head strong {
             font-size: 14px;
         }
@@ -114,64 +110,113 @@
         <!-- Menu Label -->
         <p class="menu-label">MENU</p>
 
-        <!-- Navigasi -->
+        <!-- Navigasi berdasarkan hak akses -->
         <nav class="menu">
 
-            <a
-                href="{{ route('admin.dashboard') }}"
-                class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
-            >
-                <i data-lucide="layout-dashboard"></i>
-                <span>Dashboard</span>
-            </a>
+            {{-- ================================= --}}
+            {{-- MENU ADMIN DISKOMINFO --}}
+            {{-- ================================= --}}
 
-            <a
-                href="{{ route('admin.permohonan.index') }}"
-                class="{{ request()->routeIs('admin.permohonan.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="clipboard-list"></i>
-                <span>Permohonan Domain</span>
-            </a>
+            @if ($user->role === 'admin')
 
-            <a
-                href="{{ route('admin.domain.index') }}"
-                class="{{ request()->routeIs('admin.domain.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="globe"></i>
-                <span>Data Domain</span>
-            </a>
+                <!-- Dashboard -->
+                <a
+                    href="{{ route('admin.dashboard') }}"
+                    class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                >
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
 
-            <a
-                href="{{ route('admin.laporan.index') }}"
-                class="{{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="chart-column-increasing"></i>
-                <span>Laporan</span>
-            </a>
+                <!-- Permohonan Domain -->
+                <a
+                    href="{{ route('admin.permohonan.index') }}"
+                    class="{{ request()->routeIs('admin.permohonan.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Permohonan Domain</span>
+                </a>
 
-            <a
-                href="{{ route('admin.pengguna.index') }}"
-                class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="users"></i>
-                <span>Data Pengguna</span>
-            </a>
+                <!-- Data Domain -->
+                <a
+                    href="{{ route('admin.domain.index') }}"
+                    class="{{ request()->routeIs('admin.domain.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="globe"></i>
+                    <span>Data Domain</span>
+                </a>
 
-            <a
-                href="{{ route('admin.dataadmin.index') }}"
-                class="{{ request()->routeIs('admin.dataadmin.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="shield-check"></i>
-                <span>Data Admin</span>
-            </a>
+                <!-- Laporan -->
+                <a
+                    href="{{ route('admin.laporan.index') }}"
+                    class="{{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="chart-column-increasing"></i>
+                    <span>Laporan</span>
+                </a>
 
-            <a
-                href="{{ route('admin.desa.index') }}"
-                class="{{ request()->routeIs('admin.desa.*') ? 'active' : '' }}"
-            >
-                <i data-lucide="landmark"></i>
-                <span>Data Desa</span>
-            </a>
+                <!-- Data Pengguna -->
+                <a
+                    href="{{ route('admin.pengguna.index') }}"
+                    class="{{ request()->routeIs('admin.pengguna.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="users"></i>
+                    <span>Data Pengguna</span>
+                </a>
+
+                <!-- Data Admin -->
+                <a
+                    href="{{ route('admin.dataadmin.index') }}"
+                    class="{{ request()->routeIs('admin.dataadmin.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="shield-check"></i>
+                    <span>Data Admin</span>
+                </a>
+
+                <!-- Data Desa -->
+                <a
+                    href="{{ route('admin.desa.index') }}"
+                    class="{{ request()->routeIs('admin.desa.*') ? 'active' : '' }}"
+                >
+                    <i data-lucide="landmark"></i>
+                    <span>Data Desa</span>
+                </a>
+
+
+            {{-- ================================= --}}
+            {{-- MENU OPERATOR DESA --}}
+            {{-- ================================= --}}
+
+            @elseif ($user->role === 'operator')
+
+                <!-- Dashboard Operator -->
+                <a
+                    href="{{ route('operator.dashboard') }}"
+                    class="{{ request()->routeIs('operator.dashboard') ? 'active' : '' }}"
+                >
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- Permohonan Domain -->
+                <a
+                    href="{{ route('operator.permohonan.create') }}"
+                    class="{{ request()->routeIs('operator.permohonan.create', 'operator.permohonan.revisi', 'operator.permohonan.revisi.submit') ? 'active' : '' }}"
+                >
+                    <i data-lucide="file-plus"></i>
+                    <span>Permohonan Domain</span>
+                </a>
+
+                <!-- Status Permohonan -->
+                <a
+                    href="{{ route('operator.status') }}"
+                    class="{{ request()->routeIs('operator.status', 'operator.status.detail') ? 'active' : '' }}"
+                >
+                    <i data-lucide="clipboard-check"></i>
+                    <span>Status Permohonan</span>
+                </a>
+
+            @endif
 
         </nav>
     </aside>
@@ -255,16 +300,22 @@
 
                         </div>
 
-                        <a href="{{ route('profil.index') }}" class="dd-item">
+                        <!-- Profil Saya -->
+                        <a
+                            href="{{ route('profil.index') }}"
+                            class="dd-item"
+                        >
                             <i data-lucide="user-round"></i>
                             Profil Saya
                         </a>
 
+                        <!-- Pengaturan -->
                         <a href="#" class="dd-item soon">
                             <i data-lucide="settings"></i>
                             Pengaturan
                         </a>
 
+                        <!-- Logout -->
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
 

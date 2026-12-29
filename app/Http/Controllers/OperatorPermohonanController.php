@@ -77,7 +77,13 @@ class OperatorPermohonanController extends Controller
             'nama_domain.regex' => 'Format domain harus seperti gumanti.desa.id.',
             '*.required' => 'Semua dokumen persyaratan wajib dilampirkan.',
             '*.mimes' => 'Berkas harus PDF, JPG, JPEG, atau PNG.',
-            '*.max' => 'Ukuran maksimal setiap berkas adalah 10 MB.',
+            '*.max' => 'Ukuran maksimal setiap berkas adalah 2 MB.',
+            'surat_permohonan' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'surat_kuasa' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'surat_penunjukan' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'ktp_kepala_desa' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'sk_kepala_desa' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'sk_aparat_desa' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ]);
 
         $paths = [];
@@ -173,6 +179,53 @@ class OperatorPermohonanController extends Controller
         return redirect()
             ->route('operator.status')
             ->with('pengajuan_terkirim', true);
+
+        $request->validate([
+    'surat_permohonan' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+
+    'surat_kuasa' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+
+    'surat_pengelola' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+
+    'ktp_kades' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+
+    'sk_kades' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+
+    'sk_aparat' => [
+        'required',
+        'file',
+        'mimes:pdf,jpg,jpeg,png',
+        'max:5120',
+    ],
+], [
+    '*.max' => 'Ukuran setiap dokumen maksimal 5 MB.',
+    '*.mimes' => 'Format dokumen harus PDF, JPG, JPEG, atau PNG.',
+]);
     }
 
 

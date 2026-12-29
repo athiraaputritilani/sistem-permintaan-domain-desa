@@ -851,15 +851,24 @@
 
 
                     <p class="document-subtitle">
+    Unggah enam dokumen persyaratan sesuai ketentuan
+    pendaftaran Nama Domain Desa. Setiap dokumen wajib
+    dilampirkan.
+</p>
 
-                        Unggah enam dokumen persyaratan sesuai ketentuan
-
-                        pendaftaran Nama Domain Desa. Setiap dokumen wajib
-
-                        dilampirkan.
-
-                    </p>
-
+<p style="
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    background: #EDF4FA;
+    padding: 10px 13px;
+    border-radius: 8px;
+">
+    <i data-lucide="info" style="width: 15px; height: 15px; vertical-align: middle;"></i>
+    Format berkas: PDF, JPG, JPEG, atau PNG.
+    Ukuran maksimal <strong>2 MB untuk setiap berkas</strong>.
+</p>
 
 
 
@@ -1778,62 +1787,67 @@
 
 
 
-        const fileInputs = [
+   // ======================================
+// 1. MENAMPILKAN NAMA FILE DAN VALIDASI UKURAN
+// ======================================
 
-            'surat_permohonan',
+const fileInputs = [
+    'surat_permohonan',
+    'surat_kuasa',
+    'surat_penunjukan',
+    'ktp_kepala_desa',
+    'sk_kepala_desa',
+    'sk_aparat_desa'
+];
 
-            'surat_kuasa',
+const MAX_FILE_SIZE = 2 * 1024 * 1024; // Maksimal 2 MB
 
-            'surat_penunjukan',
+fileInputs.forEach(function (id) {
 
-            'ktp_kepala_desa',
+    const input = document.getElementById(id);
+    const output = document.getElementById('name_' + id);
 
-            'sk_kepala_desa',
+    if (!input || !output) {
+        console.error('Input dokumen tidak ditemukan:', id);
+        return;
+    }
 
-            'sk_aparat_desa'
+    input.addEventListener('change', function () {
 
-        ];
+        if (this.files && this.files.length > 0) {
 
+            const file = this.files[0];
 
+            // Validasi ukuran file
+            if (file.size > MAX_FILE_SIZE) {
 
-        fileInputs.forEach(function (id) {
+                alert(
+                    'Ukuran file "' + file.name +
+                    '" melebihi batas maksimal 2 MB. Silakan pilih file yang lebih kecil.'
+                );
 
-            const input = document.getElementById(id);
+                this.value = '';
 
-            const output = document.getElementById('name\_' + id);
-
-
-
-            if (!input || !output) {
-
-                console.error('Input dokumen tidak ditemukan:', id);
+                output.textContent = 'Ukuran file melebihi 2 MB';
+                output.style.color = '#dc2626';
 
                 return;
-
             }
 
+            // Jika ukuran sesuai
+            output.textContent = file.name;
+            output.style.color = '#08a879';
 
+        } else {
 
-            input.addEventListener('change', function () {
+            output.textContent = 'Belum ada berkas';
+            output.style.color = '#8992a5';
 
-                if (this.files && this.files.length > 0) {
+        }
 
-                    output.textContent = this.files[0].name;
+    });
 
-                    output.style.color = '#08a879';
-
-                } else {
-
-                    output.textContent = 'Belum ada berkas';
-
-                    output.style.color = '#8992a5';
-
-                }
-
-            });
-
-        });
-
+});
 
 
 
