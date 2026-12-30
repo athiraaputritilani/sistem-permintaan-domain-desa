@@ -188,10 +188,7 @@
                         Ingat saya
                     </label>
 
-                    <a href="#" class="link" onclick="return false;">
-                        Lupa kata sandi?
-                    </a>
-
+                    
                 </div>
 
 
@@ -203,10 +200,7 @@
             </form>
 
 
-            <!-- KEMBALI KE HALAMAN UTAMA -->
-            <a href="{{ route('home') }}" class="back-home">
-                ← Kembali ke halaman utama
-            </a>
+           
 
         </div>
 
